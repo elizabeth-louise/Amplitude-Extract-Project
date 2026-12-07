@@ -10,12 +10,6 @@ You will also need to install the following libraries:
 - requests
 - python-dotenv
 
-### Order of Excecution
-
-1. extract.py
-2. unzip.py
-3. load.py
-
 ### API Documentation
 
 See the Amplitude Export API documentation here. https://amplitude.com/docs/apis/analytics/export
@@ -31,7 +25,7 @@ Key things to note:
 
 ## Part One: Extract
 
-I developed two python scripts to extract from the API. Firstly, I created the extract.py file which retrieves the initial response from the API. Then, as the response was a zip file, I created an unzip.py file to retrieve the .json files (after decompressing further .gzip files). See more detail on these below.
+I developed two python scripts to extract from the API. Firstly, I created the extract.py file which retrieves the initial response from the API. Then, as the response was a zip file, I created an unzip.py file to retrieve the .json files (after decompressing further .gzip files). See more detail on these below (find these files in the archive).
 
 ### Summary of python files
 
@@ -77,7 +71,7 @@ Created role
 
 #### Python
 
-I then developed one python script which loads the data to an S3 bucket. This script uploads all files which are in the data folder to my S3 bucket. See the section below for further details.
+I then developed one python script which loads the data to an S3 bucket. This script uploads all files which are in the data folder to my S3 bucket. See the section below for further details (find this file in the archive).
 
 #### Snowflake
 
@@ -103,3 +97,16 @@ Lastly, I set up the connection with Snowflake:
     - First loop uploads the matched files and returns a message that a new version has been uploaded
     - Second loop uploads any files that are left
 </details>
+
+## Part Three: Orchestration
+
+To streamline the scheduling of the code, I modularised the separate python files (extract.py, unzip.py, load.py). I did this by creating functions for each step and centralising them into one main.py file. To cleanup my files, I added the original python files to an archive directory.
+
+To orchestrate the code, I used Docker and kestra.
+
+<details> 
+<summary>main.py</summary>
+
+- 
+</details>
+
