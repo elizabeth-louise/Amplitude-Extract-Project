@@ -38,16 +38,13 @@ Key things to note:
 - There is a 2 hour delay to events being available in the API
 <br>
 <br>
+
 # The process
 
 Below is further detail of each part of the pipeline and the process split into 
-<p align="center">
 
 |[Extract](#part-one-extract)|[Load](#part-two-load)|[Transform](#part-three-transform)|
 |---|---|---|
-
-</p>
-
 
  ## Part One: Extract
 
