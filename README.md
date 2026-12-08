@@ -1,14 +1,14 @@
 # Amplitude-Extract-Project
 
-A python-based data pipeline that extracts data from the Amplitude export API.
+A python-based data pipeline that extracts data from the Amplitude export API, decompresses the returned zip files, and uploads the resulting JSON files to an AWS S3 bucket
 
 ### What do you need to run this?
 
-To access the Amplitude Extract API, you will need to have an API_KEY and SECRET_KEY. 
+To access the Amplitude Extract API, you will need to have an **API_KEY** and **SECRET_KEY**. 
 
-To run the python scripts you will need Python 3.8+ and some extra libraries to be installed as per the requriements.txt. Install these into a virtual environment to avoid any clashes with versioning.
+To run the python scripts you will need **Python 3.8+** and some additional libraries installed as per the **requriements.txt**. Install these into a virtual environment to avoid any clashes with versioning.
 
-Lastly, you will need AWS credentials for an IAM User with prgrammatic access adn persissions to put objects into the target S3 bucket. 
+Lastly, you will need **AWS credentials** for an IAM User with programmatic access and permissions to put objects into the target S3 bucket. 
 
 ### Setting up Credentials
 You will need to securely store you Amplitude keys and AWS credentials in an environment configuration file. Create a file '.env' in the root folder of your project and store in the following format:
@@ -30,19 +30,26 @@ See the Amplitude Export API documentation here. https://amplitude.com/docs/apis
 Key things to note:
 
 - If in the EU replace the default URL with 'https://analytics.eu.amplitude.com'
-    - The pipeline was developed in the EU, if outside the EU you will need to replace the URL with the default.
+    - *The pipeline was developed in the EU, if outside the EU you will need to replace the URL with the default.*
 - Start and end time parameters are required (YYYYMMDDTHH)
 - The Export API events are timestamped in UTC
 - The size limit of the export is 6GB
 - The rate limit is 4 concurrent requests and 360 requests per hour
 - There is a 2 hour delay to events being available in the API
-
-
+<br>
+<br>
 # The process
 
-See more detail of each part of the pipeline and the process split into extract, load, and transform stages. 
+Below is further detail of each part of the pipeline and the process split into 
+<p align="center">
 
-## Part One: Extract
+|[Extract](#part-one-extract)|[Load](#part-two-load)|[Transform](#part-three-transform)|
+|---|---|---|
+
+</p>
+
+
+ ## Part One: Extract
 
 I developed two python scripts to extract from the API. Firstly, I created the extract.py file which retrieves the initial response from the API. Then, as the response was a zip file, I created an unzip.py file to retrieve the .json files (after decompressing further .gzip files). See more detail on these below.
 
@@ -56,7 +63,7 @@ I developed two python scripts to extract from the API. Firstly, I created the e
 - Creates API url and dynamic date for parameters
 - Creates a while loop to send request to the API and
 _ if successful save the zipfile
-_ if unsuccesssful, depending on the status code either break the loop or continue until 3 attempts have been made
+_ if unsuccessful, depending on the status code either break the loop or continue until 3 attempts have been made
 </details>
 
 <details> 
@@ -71,6 +78,7 @@ _ if unsuccesssful, depending on the status code either break the loop or contin
 </details>
 <br>
 The data retrieved will always be for the whole day yesterday.
+</details> 
 
 ## Part Two: Load 
 
@@ -97,7 +105,7 @@ I then developed one python script which loads the data to an S3 bucket. This sc
 Lastly, I set up the connection with Snowflake:
 
 - Created a schema for the project
-- Created the storage integration wth the bucket name and role ARN
+- Created the storage integration with the bucket name and role ARN
 - Created the trust relationship by connecting keys from Snowflake into the role in AWS
 - Created a stage to see the data from the bucket
 - Created an empty table and copied the .json files into it
