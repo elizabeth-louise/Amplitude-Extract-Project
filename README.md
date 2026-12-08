@@ -131,7 +131,7 @@ After creating the steps for the pipeline in the following separate files:
 2. unzip.py
 3. load.py
 
-I modularised the code by creating functions inside a new 'modules' folder to then compile these into a single python file 'main.py'. This allows for simpler orchestration, with only a single file to run. I used Kestra to schedule the script to be run every day at 9:30.
+I modularised the code by creating functions inside a new 'modules' folder to then compile these into a single python file 'main.py'. I moved the old files into the archive for reference. This allows for simpler orchestration, with only a single file to run. I used Kestra to schedule the script to be run every day at 9:30.
 
 ## Part Three: Transform
 After loading the data into Snowflake, I modelled the data and normalised the output into a star schema to allow for quicker querying. This also enables the creation of different granularity of 'gold' tables for analysis. The model is as below:
